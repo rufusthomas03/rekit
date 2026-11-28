@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rekit"
+version = "1.0.0"
+description = "Static-first reverse-engineering toolkit for multi-stage Windows infostealers: unpacking, string decryption, C2 emulation and decoding, and behaviour reports."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Rufus Panickal Thomas" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["malware-analysis", "reverse-engineering", "infostealer", "procmon", "c2", "dfir"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Intended Audience :: Information Technology",
+]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=41"]          # fast ChaCha20 for the key search; AES-GCM for `rekit creds`
+dev = ["pytest>=7", "cryptography>=41", "ruff>=0.5"]
+
+[project.scripts]
+rekit = "rekit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rekit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E701", "E702", "B008", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

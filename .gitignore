@@ -1,0 +1,56 @@
+# ---- NEVER COMMIT MALWARE OR LAB DATA ----
+samples/
+malware/
+*.exe
+*.dll
+*.sys
+*.scr
+*.bin
+*.ncm
+*.7z
+*.zip
+*.pyw
+*.marshal
+*.kbt
+*.pcap
+*.pcapng
+*.pml
+*.PML
+*.dmp
+*.hdmp
+*.vmem
+*.vmdk
+*.vdi
+*.ova
+# fake-C2 output, rebuilt uploads, extracted stages
+c2_out/
+run*/
+uploads/
+rebuilt/
+deobf_out/
+stage*_out/
+pycode_out/
+*.key.txt
+Login Data
+Cookies
+Web Data
+History
+Local State
+# reports generated from real lab runs
+reports/
+*_report.html
+*.csv
+!tests/**/*.csv
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/

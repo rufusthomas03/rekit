@@ -1,0 +1,35 @@
+{
+  "opcode": "success",
+  "access_token": "LAB-FAKE-TOKEN-0001",
+  "self_delete": false,
+  "take_screenshot": true,
+  "loader": false,
+  "steal_steam": true,
+  "steal_outlook": true,
+  "steal_foxmail": true,
+  "steal_winscp": true,
+  "browsers": [
+    {
+      "name": "Chrome",
+      "path": "\\Google\\Chrome\\User Data",
+      "soft_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "use_v20": false,
+      "type": 1,
+      "parse_cookies": true,
+      "parse_logins": true,
+      "parse_history": true,
+      "parse_webdata": true
+    },
+    {
+      "name": "Edge",
+      "path": "\\Microsoft\\Edge\\User Data",
+      "soft_path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "use_v20": false,
+      "type": 1,
+      "parse_cookies": true,
+      "parse_logins": true,
+      "parse_history": true,
+      "parse_webdata": true
+    }
+  ]
+}
