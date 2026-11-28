@@ -101,7 +101,7 @@ def chacha20_keystream(key: bytes, nonce: bytes, n: int, counter: int = 0) -> by
 def chacha20_xor(key: bytes, nonce: bytes, data: bytes, counter: int = 0) -> bytes:
     """Encrypt/decrypt ``data`` with ChaCha20."""
     ks = chacha20_keystream(key, nonce, len(data), counter)
-    return bytes(a ^ b for a, b in zip(data, ks))
+    return bytes(a ^ b for a, b in zip(data, ks, strict=True))
 
 
 # ------------------------------------------------------------------------ helpers

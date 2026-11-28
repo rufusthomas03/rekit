@@ -16,7 +16,7 @@ def _session():
              "data": b64(bytes(range(256)) * 20), "part_index": 0, "total_parts": 1},
             {"type": "done", "access_token": "T"}]
     reps = [{"opcode": "success", "access_token": "T"}, {"opcode": "success"}, {"opcode": "success", "loader": []}]
-    return reqs, reps, [(http_post(CODEC.encode(q)), http_200(CODEC.encode(p))) for q, p in zip(reqs, reps)]
+    return reqs, reps, [(http_post(CODEC.encode(q)), http_200(CODEC.encode(p))) for q, p in zip(reqs, reps, strict=True)]
 
 
 @pytest.mark.parametrize("reorder", [False, True])

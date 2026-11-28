@@ -86,7 +86,7 @@ def search(blob: bytes, spec: KeySpec, start: Optional[int] = None, stop: int = 
     if start is None:
         start = 10 ** spec.digits - 1
     n = min(len(spec.known), len(blob))
-    target = bytes(a ^ b for a, b in zip(blob[:n], spec.known[:n]))
+    target = bytes(a ^ b for a, b in zip(blob[:n], spec.known[:n], strict=True))
     ranges = make_ranges(start, stop, chunk)
     workers = workers or os.cpu_count() or 1
     t0 = time.time()
@@ -119,7 +119,7 @@ def verify(blob: bytes, spec: KeySpec, value: int) -> bool:
     key = spec.key_for(value)
     n = min(len(spec.known), len(blob), 64)
     ks = chacha20_block(key, spec.nonce, spec.counter)[:n]
-    return bytes(a ^ b for a, b in zip(blob[:n], ks)) == spec.known[:n]
+    return bytes(a ^ b for a, b in zip(blob[:n], ks, strict=True)) == spec.known[:n]
 
 
 def decrypt(blob: bytes, spec: KeySpec, value: int) -> bytes:

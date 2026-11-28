@@ -9,7 +9,7 @@ description = "Static-first reverse-engineering toolkit for multi-stage Windows 
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Rufus Panickal Thomas" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["malware-analysis", "reverse-engineering", "infostealer", "procmon", "c2", "dfir"]
 classifiers = [
@@ -35,7 +35,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 160
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]

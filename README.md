@@ -9,7 +9,7 @@ loader, recovering its brute-forced ChaCha20 key, decrypting the payload, recove
 string key, emulating and decoding its C2 protocol, and turning hours of ProcMon/Regshot output into a
 readable behaviour report.
 
-![python](https://img.shields.io/badge/python-3.9%20%E2%80%93%203.14-blue)
+![python](https://img.shields.io/badge/python-3.10%20%E2%80%93%203.14-blue)
 ![deps](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![tests](https://github.com/rufusthomas03/rekit/actions/workflows/tests.yml/badge.svg)
@@ -41,11 +41,18 @@ readable behaviour report.
 
 ```bash
 git clone https://github.com/rufusthomas03/rekit && cd rekit
-python -m pip install -e ".[crypto]"     # 'crypto' adds the fast ChaCha20 and AES-GCM for `rekit creds`
+
+# recommended: a virtual environment keeps rekit separate from other projects
+python3 -m venv .venv
+source .venv/bin/activate              # Windows PowerShell: .venv\Scripts\Activate.ps1
+
+python -m pip install -e ".[crypto]"   # 'crypto' adds the fast ChaCha20 and AES-GCM for `rekit creds`
 rekit --help
 ```
 
-Everything except `rekit creds` works with the standard library alone (`pip install -e .`).
+Use `pip install -e .` for the standard library only, or `pip install -e ".[dev]"` to run the tests
+(`pytest -q`) and the linter (`ruff check rekit tests`).
+
 For `rekit py dump` / `py payload`, use the Python version that produced the marshalled code (3.11 in the
 analysed sample); marshal formats differ between versions.
 
@@ -123,7 +130,7 @@ From a 1.26-million-event capture (3 seconds to process), starting from only the
 * **Defensive parsing.** Malformed PEs, captures and CSVs raise clear errors; uploaded file names are
   sanitised so a hostile client cannot write outside the output folder.
 * **Tested without malware.** 79 tests use synthetic inputs only (a tiny PE builder, generated pcap/pcapng
-  files, fabricated ProcMon rows, RFC/standard crypto vectors). CI runs Python 3.9–3.14 on Linux and Windows.
+  files, fabricated ProcMon rows, RFC/standard crypto vectors). CI runs Python 3.10–3.14 on Linux and Windows.
 
 ## Repository layout
 

@@ -10,4 +10,4 @@ First public version, consolidating the scripts written during the CSCE 652 fina
 * `rekit creds`: Chromium v10/v20 impact check
 * `rekit report procmon | regshot`: behaviour reports in Markdown, HTML and JSON
 * Ghidra script `AnnotateRC4Strings.py`
-* 79 tests on synthetic inputs; CI on Python 3.9 to 3.13
+* 79 tests on synthetic inputs; CI on Python 3.10 to 3.14, Linux and Windows

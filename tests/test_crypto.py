@@ -29,7 +29,7 @@ def test_chacha20_block_rfc7539_vector():
 def test_chacha20_pure_and_fast_paths_agree(counter):
     key, nonce = bytes(range(32)), bytes(range(12))
     data = bytes(range(256)) * 3
-    ref = bytes(a ^ b for a, b in zip(data, crypto._py_keystream(key, nonce, len(data), counter)))
+    ref = bytes(a ^ b for a, b in zip(data, crypto._py_keystream(key, nonce, len(data), counter), strict=True))
     assert crypto.chacha20_xor(key, nonce, data, counter) == ref
     assert crypto.chacha20_xor(key, nonce, ref, counter) == data
 
